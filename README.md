@@ -43,6 +43,7 @@ warmup <url> [options]
 |--------|-------------|
 | `--bare`, `-b` | Treat the file at `<url>` as a plain-text list of URLs (one per line). Blank lines and lines beginning with `#` are ignored. |
 | `--wait=<ms>`, `-w=<ms>` | Add a delay of `<ms>` milliseconds between requests. Default: `0` (no delay). |
+| `--append-params=<params>` | Append an already URL-encoded query string to every fetched URL, including sitemap and list URLs. Separate parameters with `&` or repeat the option. |
 | `--help`, `-h` | Show the help message and exit. |
 
 ## Examples
@@ -70,6 +71,14 @@ Warm up pages from a plain-text URL list with a 500 ms delay:
 ```bash
 warmup https://www.example.com/urls.txt --bare --wait=500
 ```
+
+Append multiple parameters to every request:
+
+```bash
+warmup https://www.example.com/sitemap.xml --append-params='nocache=1&source=warmup'
+```
+
+Supply parameters without a leading `?` or `&`, and URL-encode their names and values as needed. Quote the argument to prevent the shell interpreting `&`.
 
 ## How It Works
 
